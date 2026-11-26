@@ -1,0 +1,6 @@
+@MCP.API_HostAddress = http://localhost:5183
+
+GET {{MCP.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
