@@ -94,17 +94,24 @@ Install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or la
 
 Out of the box, no Telegram credentials are required. `MCP.API` automatically boots in **Demo Mode** and simulates Telegram delivery safely.
 
-### Step 1: Start the MCP Server (`MCP.API`)
-```bash
-dotnet run --project MCP.API
-```
-By default, `MCP.Playground` expects the MCP endpoint at `http://localhost:5183/mcp` (verify `Properties/launchSettings.json` in `MCP.API` if you change ports).
+### Running via CLI (Two Terminals)
 
-### Step 2: Start the Interactive AI Playground (`MCP.Playground`)
-In a separate terminal window, launch the CLI host:
-```bash
-dotnet run --project MCP.Playground
-```
+1. Start the MCP Server (`MCP.API`):
+   ```bash
+   dotnet run --project MCP.API
+   ```
+   By default, `MCP.Playground` connects to `http://localhost:5183/mcp` (check `MCP.API/Properties/launchSettings.json` and `MCP.Playground/appsettings.json` if you change ports).
+
+2. In a second terminal, launch the Interactive AI Playground (`MCP.Playground`):
+   ```bash
+   dotnet run --project MCP.Playground
+   ```
+
+### Running via Visual Studio (Multiple Startup Projects)
+
+Visual Studio stores per-user launch state in `.vs/` (which is ignored by Git), so after cloning:
+1. Right-click **`MCP`** (solution) in **Solution Explorer** $\rightarrow$ **Configure Startup Projects...**
+2. Select **Multiple startup projects**, set **`MCP.API`** first (`Start`) and **`MCP.Playground`** second (`Start`), and click **OK** (optionally save a shared `.slnLaunch` profile so the startup order is tracked in the repo while keeping `*.slnLaunch.user` ignored).
 
 #### Example Prompts to Try
 
