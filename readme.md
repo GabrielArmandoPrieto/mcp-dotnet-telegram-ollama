@@ -94,7 +94,7 @@ Install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) or la
 
 Out of the box, no Telegram credentials are required. `MCP.API` automatically boots in **Demo Mode** and simulates Telegram delivery safely.
 
-### Running via CLI (Two Terminals)
+### Option A: Running via CLI (Two Terminals)
 
 1. Start the MCP Server (`MCP.API`):
    ```bash
@@ -107,11 +107,13 @@ Out of the box, no Telegram credentials are required. `MCP.API` automatically bo
    dotnet run --project MCP.Playground
    ```
 
-### Running via Visual Studio (Multiple Startup Projects)
+### Option B: Running via Visual Studio (Shared Multi-Project Launch Profile)
 
-Visual Studio stores per-user launch state in `.vs/` (which is ignored by Git), so after cloning:
-1. Right-click **`MCP`** (solution) in **Solution Explorer** $\rightarrow$ **Configure Startup Projects...**
-2. Select **Multiple startup projects**, set **`MCP.API`** first (`Start`) and **`MCP.Playground`** second (`Start`), and click **OK** (optionally save a shared `.slnLaunch` profile so the startup order is tracked in the repo while keeping `*.slnLaunch.user` ignored).
+Because Visual Studio defaults to a single startup project on a fresh clone (`.vs/` is excluded from Git), a shared `.slnLaunch` profile is included in the repository so both projects start in the right order (`MCP.API` first, then `MCP.Playground`):
+
+1. Open `MCP.sln` in Visual Studio.
+2. In the top toolbar dropdown next to the green **Start (`▶`)** button, select the shared multi-project launch profile (e.g., **`Run MCP Server + Playground`**), **or** right-click the **`MCP`** solution $\rightarrow$ **Configure Startup Projects...**, select **Multiple startup projects**, and choose the shared profile.
+3. Press **F5** (or click **Start**) to launch both the MCP server and the interactive CLI host together.
 
 #### Example Prompts to Try
 
