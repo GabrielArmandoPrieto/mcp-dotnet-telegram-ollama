@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "MCP.API\\MCP.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "MCP.Playground\\MCP.Playground.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
