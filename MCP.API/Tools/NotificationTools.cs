@@ -58,13 +58,13 @@ public sealed class NotificationTools(INotificationService notificationService)
             recipientId,
             cancellationToken: cancellationToken);
 
-        var demoSuffix = notificationService is ConsoleNotificationService
-            ? " (Demo mode: no real Telegram message was sent)"
+        var demoPrefix = notificationService is ConsoleNotificationService
+            ? "[DEMO MODE - Simulated Telegram Delivery] "
             : string.Empty;
 
         return result.IsSuccess
-            ? $"Urgent notification sent successfully. MessageId: {result.ExternalMessageId}{demoSuffix}"
-            : $"Failed to send urgent notification: {result.ErrorMessage}";
+            ? $"{demoPrefix}Urgent Notification sent successfully. MessageId: {result.ExternalMessageId}"
+            : $"Failed to send notification: {result.ErrorMessage}";
     }
     #endregion
 }
